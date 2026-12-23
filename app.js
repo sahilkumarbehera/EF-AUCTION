@@ -55,7 +55,62 @@ const OWNER_PASSWORDS = {
   "SA": "26500",
 };
 
-/* ================= LOGIN ================= */
+/* ================= LOGIN / SESSION ================= */
+// sessionStorage keeps the login for refreshes in the same browser tab.
+// Passwords are never stored; only the authenticated role/team is restored.
+function showAuthenticatedUI() {
+  document.getElementById("loginBox").style.display = "none";
+  document.getElementById("app").style.display = "block";
+
+  const adminPanel = document.getElementById("adminPanel");
+  const ownerPanel = document.getElementById("ownerPanel");
+  const ownerHeader = document.getElementById("ownerHeader");
+  const bottomNav = document.getElementById("bottomNav");
+
+  if (role === "ADMIN") {
+    adminPanel.style.display = "block";
+    ownerPanel.style.display = "none";
+    ownerHeader.style.display = "none";
+    bottomNav.style.display = "none";
+  } else {
+    adminPanel.style.display = "none";
+    ownerPanel.style.display = "block";
+    ownerHeader.style.display = "block";
+    bottomNav.style.display = "flex";
+    document.getElementById("ownerTeam").innerText = role;
+    showTab("live");
+  }
+}
+
+async function restoreSession() {
+  const savedRole = sessionStorage.getItem("role");
+  const savedTeam = sessionStorage.getItem("team");
+
+  if (savedRole === "ADMIN") {
+    role = "ADMIN";
+  } else if (savedRole === "OWNER" && TEAMS.includes(savedTeam)) {
+    role = savedTeam;
+  } else {
+    // Discard incomplete or invalid session data and show the login screen.
+    sessionStorage.removeItem("role");
+    sessionStorage.removeItem("team");
+    return;
+  }
+
+  isLoggedIn = true;
+  showAuthenticatedUI();
+
+  try {
+    await migrateLegacyTeamNames();
+    if (role === "ADMIN") {
+      const teamsSnap = await db.ref("teams").once("value");
+      if (!teamsSnap.exists()) initTeams();
+    }
+  } catch (error) {
+    console.error("Could not restore auction session:", error);
+  }
+}
+
 async function handleLogin() {
   const u = document.getElementById("loginUser").value.trim().toUpperCase();
   const k = document.getElementById("loginKey").value.trim();
@@ -69,9 +124,7 @@ async function handleLogin() {
     isLoggedIn = true;
     sessionStorage.setItem("role", "ADMIN");
 
-    document.getElementById("loginBox").style.display  = "none";
-    document.getElementById("app").style.display       = "block";
-    document.getElementById("adminPanel").style.display = "block";
+    showAuthenticatedUI();
     // Migrate legacy team IDs before initializing or displaying current data.
     await migrateLegacyTeamNames();
     const teamsSnap = await db.ref("teams").once("value");
@@ -89,14 +142,8 @@ async function handleLogin() {
     sessionStorage.setItem("role", "OWNER");
     sessionStorage.setItem("team", u);
 
-    document.getElementById("loginBox").style.display   = "none";
-    document.getElementById("app").style.display        = "block";
-    document.getElementById("ownerPanel").style.display = "block";
-    document.getElementById("ownerHeader").style.display = "block";
-    document.getElementById("ownerTeam").innerText      = role;
-    document.getElementById("bottomNav").style.display  = "flex";
+    showAuthenticatedUI();
     await migrateLegacyTeamNames();
-    showTab("live");
     return;
   }
 
@@ -486,3 +533,7 @@ window.addEventListener("load", () => {
     soldBox.prepend(div);
   });
 });
+
+
+// Restore the current tab's login after a page refresh.
+window.addEventListener("DOMContentLoaded", restoreSession);
