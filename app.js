@@ -38,7 +38,7 @@ kbcWin.volume  = 0.9;
 kbcLose.volume = 0.9;
 
 /* ================= GLOBALS ================= */
-const TEAMS = ["SHP", "DGT", "BV", "VE", "BCC", "SA" ];
+const TEAMS = ["SHP", "DGT", "BV", "VE", "BCC", "SA"];
 
 // BUG FIX: isLoggedIn was assigned but never declared — added explicit declaration.
 let role       = "";
@@ -56,7 +56,7 @@ const OWNER_PASSWORDS = {
 };
 
 /* ================= LOGIN ================= */
-function handleLogin() {
+async function handleLogin() {
   const u = document.getElementById("loginUser").value.trim().toUpperCase();
   const k = document.getElementById("loginKey").value.trim();
 
@@ -72,11 +72,10 @@ function handleLogin() {
     document.getElementById("loginBox").style.display  = "none";
     document.getElementById("app").style.display       = "block";
     document.getElementById("adminPanel").style.display = "block";
-    // BUG FIX: initTeams() was called on every admin login, wiping purses/slots
-    // mid-auction on every refresh. Now only initialises if teams don't exist yet.
-    db.ref("squards/teams").once("value", snap => {
-      if (!snap.exists()) initTeams();
-    });
+    // Migrate legacy team IDs before initializing or displaying current data.
+    await migrateLegacyTeamNames();
+    const teamsSnap = await db.ref("teams").once("value");
+    if (!teamsSnap.exists()) initTeams();
     return;
   }
 
@@ -96,11 +95,52 @@ function handleLogin() {
     document.getElementById("ownerHeader").style.display = "block";
     document.getElementById("ownerTeam").innerText      = role;
     document.getElementById("bottomNav").style.display  = "flex";
+    await migrateLegacyTeamNames();
     showTab("live");
     return;
   }
 
   alert("Invalid Login");
+}
+
+/* ================= LEGACY TEAM NAME MIGRATION ================= */
+// Mapping follows the order of the requested new team names:
+// AG -> DGT, LIT -> VE, LS -> BCC, CM -> SA.
+const LEGACY_TEAM_MAP = { AG: "DGT", LIT: "VE", LS: "BCC", CM: "SA" };
+
+async function migrateLegacyTeamNames() {
+  const rootSnap = await db.ref().once("value");
+  const root = rootSnap.val() || {};
+  const updates = {};
+  const teamsData = root.teams || {};
+
+  Object.entries(LEGACY_TEAM_MAP).forEach(([oldName, newName]) => {
+    if (teamsData[oldName] && !teamsData[newName]) {
+      updates["teams/" + newName] = teamsData[oldName];
+      updates["teams/" + oldName] = null;
+    }
+    // If both records exist, keep the legacy record untouched rather than
+    // risk overwriting or deleting either team's purse/slot data.
+  });
+
+  const remapTeam = value => LEGACY_TEAM_MAP[value] || value;
+  const auction = root.auction || {};
+  if (auction.lastBid) updates["auction/lastBid"] = remapTeam(auction.lastBid);
+  if (auction.result && auction.result.team) updates["auction/result/team"] = remapTeam(auction.result.team);
+  if (auction.lastSold && auction.lastSold.team) updates["auction/lastSold/team"] = remapTeam(auction.lastSold.team);
+  if (auction.activePair && typeof auction.activePair === "object") {
+    const pair = {};
+    Object.entries(auction.activePair).forEach(([team, active]) => pair[remapTeam(team)] = active);
+    updates["auction/activePair"] = pair;
+  }
+
+  Object.entries(root.soldPlayers || {}).forEach(([id, player]) => {
+    if (player && player.team && remapTeam(player.team) !== player.team) {
+      updates["soldPlayers/" + id + "/team"] = remapTeam(player.team);
+    }
+  });
+
+  if (Object.keys(updates).length) await db.ref().update(updates);
 }
 
 /* ================= INIT ================= */
@@ -408,14 +448,14 @@ db.ref("teams").on("value", snap => {
   const teamsDiv = document.getElementById("teams");
   teamsDiv.innerHTML = "";
 
-  snap.forEach(c => {
-    const t       = c.val();
-    const myClass = (role === c.key) ? "myTeam" : "";
-    const star    = (role === c.key) ? " ⭐ MY TEAM" : "";
-
+  TEAMS.forEach(teamName => {
+    const t = snap.child(teamName).val();
+    if (!t) return;
+    const myClass = (role === teamName) ? "myTeam" : "";
+    const star = (role === teamName) ? " ⭐ MY TEAM" : "";
     teamsDiv.innerHTML += `
       <div class="card ${myClass}">
-        <b>${c.key}</b>${star}<br>
+        <b>${teamName}</b>${star}<br>
         Purse: ${t.purse}<br>
         Slots: ${t.slots}/6
       </div>
