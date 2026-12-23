@@ -38,7 +38,7 @@ kbcWin.volume  = 0.9;
 kbcLose.volume = 0.9;
 
 /* ================= GLOBALS ================= */
-const TEAMS = ["SHP", "CM", "A7", "AG", "LS", "LIT" , "BV"];
+const TEAMS = ["SHP", "DGT", "BV", "VE", "BCC", "SA" ];
 
 // BUG FIX: isLoggedIn was assigned but never declared — added explicit declaration.
 let role       = "";
@@ -48,12 +48,11 @@ let hideTimer  = null;
 const ADMIN_PASSWORD  = "124421";
 const OWNER_PASSWORDS = {
   "SHP": "26786",
-  "CM":  "26202",
-  "A7":  "26914",
-  "AG":  "26731",
-  "LS": "26983",
-  "LIT": "26500",
-  "BV" : "26990"
+  "DGT":  "26202",
+  "BV":  "26914",
+  "VE":  "26731",
+  "BCC": "26983",
+  "SA": "26500",
 };
 
 /* ================= LOGIN ================= */
