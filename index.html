@@ -2,104 +2,270 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>EF AUCTION</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Firebase -->
-  <!-- <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script> -->
-
-  <!-- Styles -->
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="EF Auction live bidding dashboard">
+  <title>EF Auction | Live Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-  <!-- LOGIN -->
-  <div id="loginBox">
-    <h2 class="title">EF AUCTION LOGIN</h2>
-    <input id="loginUser" placeholder="ADMIN / SHP / DGT / BV / VE / BCC / SA"><br>
-    <input id="loginKey" type="password" placeholder="Pass Key"><br>
-    <button onclick="handleLogin()">LOGIN</button>
+  <div id="loginBox" class="login-shell">
+    <div class="login-brand"><div class="brand-mark">EF</div><span>EF <b>AUCTION</b></span></div>
+    <div class="login-card">
+      <div class="eyebrow">WELCOME BACK</div>
+      <h1>Sign in to<br><span>the auction.</span></h1>
+      <p class="muted">Enter your account and pass key to continue.</p>
+      <label for="loginUser">Account</label>
+      <input id="loginUser" autocomplete="username" placeholder="ADMIN or Team Code (e.g. SHP, DGT)">
+      <label for="loginKey">Pass key</label>
+      <input id="loginKey" type="password" autocomplete="current-password" placeholder="Enter pass key" onkeydown="if(event.key==='Enter')handleLogin()">
+      <button class="primary-btn login-btn" onclick="handleLogin()">Sign in <span>→</span></button>
+      <div class="login-foot"><span class="secure-dot"></span> Private auction access</div>
+    </div>
+    <div class="login-copyright">EF AUCTION · LIVE BIDDING</div>
   </div>
 
-  <div id="app" style="display:none">
+  <div id="app" class="app-shell" style="display:none">
+    <aside class="sidebar">
+      <div class="sidebar-brand"><div class="brand-mark">EF</div><div>EF <b>AUCTION</b><small>LIVE CONTROL</small></div></div>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button data-tab="live" onclick="showTab('live')"><span>◉</span> Live auction</button>
+        <button data-tab="status" onclick="showTab('status')"><span>▦</span> Team status</button>
+        <button data-tab="players" onclick="showTab('players')"><span>♙</span> Sold players</button>
+        <button id="sideManageBtn" data-tab="manage" onclick="showTab('manage')" style="display:none"><span>⚙</span> Manage teams</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="connection-pill"><i></i> Auction workspace</div><button class="logout-btn" onclick="logout()">↪ Log out</button></div>
+    </aside>
 
-    <div class="title">EF AUCTION</div>
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow">AUCTION WORKSPACE</div><h1 id="pageHeading">Live auction</h1></div>
+        <div class="topbar-right"><div id="roleChip" class="role-chip">ACCOUNT</div><div id="ownerHeader" class="team-chip" style="display:none">TEAM <b id="ownerTeam"></b></div><button class="mobile-logout" onclick="logout()" aria-label="Log out">↪</button></div>
+      </header>
+      <div id="announcePopup" role="status" aria-live="polite"></div>
 
-    <!-- ADMIN ANNOUNCEMENT POPUP -->
-    <div id="announcePopup"></div>
+      <!-- LIVE AUCTION TAB -->
+      <section id="page-live" class="page-section active">
+        <div class="welcome-row"><div><div class="eyebrow">LIVE NOW</div><h2>Current player</h2><p class="muted">Follow the auction and place your bid.</p></div><div class="live-indicator"><i></i> LIVE</div></div>
+        <div class="auction-hero">
+          <div class="auction-player-layout">
+            <div id="playerPhotoFrame" class="player-photo-frame" aria-label="Current player Player Card">
+              <div class="photo-placeholder"><span>WAITING</span><b>PLAYER CARD</b></div>
+            </div>
+            <div class="auction-player-details">
+              <span class="auction-tag">EF AUCTION</span>
+              <h2 id="playerName">Waiting…</h2>
+              <div class="price-label">CURRENT PRICE</div>
+              <div class="price-value"><span>₹</span><span id="price">0</span></div>
+              <div class="last-bid-line">Highest bid <b id="lastBid">---</b></div>
+            </div>
+          </div>
+          <div id="result" style="display:none" class="resultBox"></div>
+          <div id="ownerPanel" class="bid-actions" style="display:none"><button id="bidBtn" class="bid" onclick="bid()">Place bid <span>↗</span></button><button id="outBtn" class="out" onclick="out()">Drop out</button></div>
+        </div>
 
-    <!-- OWNER HEADER -->
-    <div id="ownerHeader" style="display:none">
-      <hr>
-      <div class="teamTitle">TEAM : <span id="ownerTeam"></span></div>
-      <hr>
-    </div>
+        <div id="adminPanel" class="panel admin-panel" style="display:none">
+          <div class="panel-heading"><div><div class="eyebrow">CONTROL CENTER</div><h3>Admin controls</h3></div><span class="admin-badge">ADMIN</span></div>
+          <div class="admin-form-grid">
+            <div class="field"><label for="playerInput">Player name</label><input id="playerInput" placeholder="Enter player name"></div>
+            <div class="field"><label for="basePrice">Base price</label><input id="basePrice" type="number" min="0" value="50" placeholder="50"></div>
+          </div>
 
-    <!-- PLAYER INFO -->
-    <h2 id="playerName">Waiting…</h2>
-    <h3>Price: <span id="price">0</span></h3>
-    <h4>Last Bid: <span id="lastBid">---</span></h4>
+          <div class="photo-upload-row">
+            <div class="field photo-upload-field">
+              <label for="playerPhotoInput">Player Card Image</label>
+              <input id="playerPhotoInput" type="file" accept="image/*" onchange="previewPlayerPhoto(event)">
+              <div class="card-url-row">
+                <input id="playerPhotoUrlInput" type="url" placeholder="Or paste direct image URL (https://…)" oninput="previewPlayerPhotoUrl(this.value)">
+              </div>
+              <small>JPG, PNG or WebP · auto-compressed for instant live sync · choose before Next player or upload anytime</small>
+            </div>
+            <div class="photo-upload-preview" id="adminPhotoPreview"><span>CARD PREVIEW</span></div>
+            <div class="photo-upload-actions">
+              <button class="secondary-btn upload-photo-btn" id="uploadPhotoBtn" onclick="uploadPlayerPhoto()">Upload card</button>
+              <button class="ghost-btn clear-photo-btn" id="clearPhotoBtn" onclick="clearPlayerPhoto()" title="Clear selected or current card">Clear card</button>
+            </div>
+          </div>
 
-    <!-- RESULT -->
-    <div id="result" style="display:none" class="resultBox"></div>
+          <div class="control-grid">
+            <button class="primary-btn" onclick="nextPlayer()">Next player</button>
+            <button id="incBtn" class="secondary-btn" onclick="increasePrice()">Increase +10</button>
+            <button id="autoIncBtn" class="success-btn" onclick="toggleAutoIncrement()">Auto +10: ON</button>
+            <button class="success-btn" onclick="sold()">Mark sold</button>
+            <button class="danger-btn" onclick="unsold()">Mark unsold</button>
+            <button class="secondary-btn" onclick="undoSold()">Undo last sold</button>
+            <button class="warning-btn" onclick="resetAuction()">Reset auction</button>
+          </div>
+          <div class="admin-speaking">
+            <div class="eyebrow">QUICK ANNOUNCEMENTS</div>
+            <div class="announcement-actions">
+              <button onclick="announce('Are you ready for the next player?')">Ready?</button>
+              <button onclick="announce('Any one interested?')">Any interest?</button>
+              <button onclick="announce('Going for ONE')">Going once</button>
+              <button onclick="announce('Going for TWO')">Going twice</button>
+              <button onclick="announce('Come on owners, lets bid!')">Invite bids</button>
+            </div>
+          </div>
+        </div>
 
-    <!-- ADMIN PANEL -->
-    <div id="adminPanel" style="display:none" class="card">
-      <h3>ADMIN PANEL</h3>
+        <div class="section-heading"><div><div class="eyebrow">PARTICIPATION</div><h3>Live bidding status</h3></div><span class="muted small">Team activity</span></div>
+        <div id="teamLights" class="team-grid"></div>
+      </section>
 
-      <input id="playerInput" placeholder="Player Name"><br>
-      <input id="basePrice" placeholder="Base Price (default 50)" value="50"><br>
+      <!-- TEAM STATUS TAB -->
+      <section id="page-status" class="page-section">
+        <div class="welcome-row"><div><div class="eyebrow">OVERVIEW</div><h2>Team standings</h2><p class="muted">Purse balance and remaining player slots.</p></div></div>
+        <div class="stats-strip">
+          <div class="stat-card"><span>TEAMS</span><b id="teamCountStat">06</b><small>Participating</small></div>
+          <div class="stat-card"><span>STATUS</span><b>Live</b><small>Real-time updates</small></div>
+          <div class="stat-card"><span>FORMAT</span><b>Auction</b><small>Team bidding</small></div>
+        </div>
+        <div id="teams" class="team-status-grid"></div>
+      </section>
 
-      <button class="adminBtn" onclick="nextPlayer()">NEXT PLAYER</button>
-      <button id="incBtn" class="adminBtn" onclick="increasePrice()">+10</button>
-      <button class="adminBtn" onclick="sold()">SOLD</button>
-      <button class="adminBtn" onclick="unsold()">UNSOLD</button>
-      <button class="adminBtn" onclick="undoSold()">UNDO LAST SOLD</button>
-      <button class="adminBtn" onclick="resetAuction()">RESET AUCTION</button>
+      <!-- SOLD PLAYERS TAB -->
+      <section id="page-players" class="page-section">
+        <div class="welcome-row"><div><div class="eyebrow">AUCTION HISTORY</div><h2>Sold players</h2><p class="muted">Players successfully purchased by each team.</p></div></div>
+        <div class="panel">
+          <div class="panel-heading"><div><div class="eyebrow">RESULTS</div><h3>Completed sales</h3></div><span class="history-icon">♙</span></div>
+          <div id="soldPlayers" class="sold-list"><div class="empty-state">No sold players yet. Completed sales will appear here.</div></div>
+        </div>
+      </section>
 
-      <hr>
-      <h4>ADMIN SPEAKING</h4>
+      <!-- ADMIN TEAM MANAGEMENT TAB -->
+      <section id="page-manage" class="page-section">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow">ADMINISTRATION</div>
+            <h2>Team management</h2>
+            <p class="muted">Add, edit, archive, or remove teams and manage their pass keys, purses, and slots.</p>
+          </div>
+          <span class="admin-badge">ADMIN ONLY</span>
+        </div>
 
-      <button class="adminBtn" onclick="announce('Are you ready for the next player?')">ARE YOU READY</button>
-      <button class="adminBtn" onclick="announce('Any one interested?')">ANY ONE INTERESTED</button>
-      <button class="adminBtn" onclick="announce('Going for ONE')">GOING FOR ONE</button>
-      <button class="adminBtn" onclick="announce('Going for TWO')">GOING FOR TWO</button>
-      <button class="adminBtn" onclick="announce('Come on owners, lets bid!')">COME ON OWNERS</button>
-    </div>
+        <div class="stats-strip">
+          <div class="stat-card"><span>ACTIVE TEAMS</span><b id="manageActiveCount">0</b><small>Can sign in &amp; bid</small></div>
+          <div class="stat-card"><span>ARCHIVED</span><b id="manageArchivedCount">0</b><small>Hidden from standings</small></div>
+          <div class="stat-card"><span>TOTAL PURSE</span><b id="manageTotalPurse">₹0</b><small>Active teams combined</small></div>
+        </div>
 
-    <!-- OWNER PANEL -->
-    <div id="ownerPanel" style="display:none">
-      <button id="bidBtn" class="bid" onclick="bid()">BID</button>
-      <button class="out" onclick="out()">OUT</button>
-    </div>
+        <div class="panel team-management-panel">
+          <div class="panel-heading"><div><div class="eyebrow">CREATE</div><h3>Add a new team</h3></div></div>
+          <div class="team-add-grid">
+            <div class="field">
+              <label for="newTeamName">Team code / name</label>
+              <input id="newTeamName" placeholder="e.g. FCB, RMA, SHP" maxlength="16">
+            </div>
+            <div class="field">
+              <label for="newTeamPassword">Pass key</label>
+              <div class="input-with-action">
+                <input id="newTeamPassword" type="text" placeholder="Enter or generate pass key">
+                <button type="button" class="secondary-btn inline-btn" onclick="generateTeamPin('newTeamPassword')" title="Generate random 5-digit pass key">Random</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="newTeamPurse">Starting purse (₹)</label>
+              <input id="newTeamPurse" type="number" min="0" value="1200" placeholder="1200">
+            </div>
+            <div class="field">
+              <label for="newTeamSlots">Squad slots</label>
+              <input id="newTeamSlots" type="number" min="1" value="6" placeholder="6">
+            </div>
+          </div>
+          <button class="primary-btn" onclick="addTeam()">+ Add team</button>
+        </div>
 
-    <hr>
-    <h3>ALL TEAMS STATUS</h3>
-    <div id="teams"></div>
+        <div class="panel team-management-panel">
+          <div class="panel-heading"><div><div class="eyebrow">DIRECTORY</div><h3>Registered teams</h3></div><span class="muted small" id="manageTeamTotalLabel">0 teams</span></div>
+          <div id="adminTeamList" class="admin-team-list">
+            <div class="empty-state">Loading teams…</div>
+          </div>
+        </div>
 
-    <hr>
-    <h3>LIVE BIDDING STATUS</h3>
-    <div id="teamLights"></div>
+        <div class="panel team-management-panel">
+          <div class="panel-heading"><div><div class="eyebrow">SECURITY</div><h3>Admin pass key</h3></div></div>
+          <div class="admin-pass-row">
+            <div class="field">
+              <label for="newAdminPassword">Update ADMIN pass key</label>
+              <input id="newAdminPassword" type="password" placeholder="Enter new admin pass key (min 4 characters)">
+            </div>
+            <button class="secondary-btn" onclick="updateAdminPassword()">Update pass key</button>
+          </div>
+          <small class="security-note">Team pass keys and settings are stored in your Firebase Realtime Database. Avoid reusing personal passwords.</small>
+        </div>
+      </section>
 
-    <hr>
-    <h3>SOLD PLAYERS</h3>
-    <div id="soldPlayers"></div>
-
+      <footer class="footer">EF AUCTION <span>·</span> Live bidding workspace</footer>
+    </main>
   </div>
 
-  <!-- OWNER BOTTOM NAV (shown only for owners via JS) -->
-  <div id="bottomNav">
-    <button onclick="showTab('live')">LIVE</button>
-    <button onclick="showTab('status')">STATUS</button>
-    <button onclick="showTab('players')">PLAYERS</button>
+  <!-- EDIT TEAM MODAL -->
+  <div id="editTeamModal" class="modal-backdrop" style="display:none" onclick="if(event.target===this)closeEditTeamModal()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="modal-header">
+        <div><div class="eyebrow">EDIT TEAM</div><h3 id="editModalTitle">Edit team</h3></div>
+        <button class="modal-close" onclick="closeEditTeamModal()" aria-label="Close modal">✕</button>
+      </div>
+      <input type="hidden" id="editOriginalTeamName">
+      <div class="modal-grid">
+        <div class="field">
+          <label for="editTeamName">Team code / name</label>
+          <input id="editTeamName" maxlength="16" placeholder="Team code">
+        </div>
+        <div class="field">
+          <label for="editTeamPassword">Pass key</label>
+          <div class="input-with-action">
+            <input id="editTeamPassword" type="text" placeholder="Pass key">
+            <button type="button" class="secondary-btn inline-btn" onclick="generateTeamPin('editTeamPassword')">Random</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="editTeamPurse">Current purse (₹)</label>
+          <input id="editTeamPurse" type="number" min="0">
+        </div>
+        <div class="field">
+          <label for="editTeamDefaultPurse">Reset purse (₹)</label>
+          <input id="editTeamDefaultPurse" type="number" min="0">
+        </div>
+        <div class="field">
+          <label for="editTeamSlots">Remaining slots</label>
+          <input id="editTeamSlots" type="number" min="0">
+        </div>
+        <div class="field">
+          <label for="editTeamMaxSlots">Max squad slots</label>
+          <input id="editTeamMaxSlots" type="number" min="1">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="secondary-btn" onclick="closeEditTeamModal()">Cancel</button>
+        <button class="primary-btn" onclick="saveTeamEdit()">Save changes</button>
+      </div>
+    </div>
   </div>
 
-  <!-- App Logic -->
+  <!-- PLAYER CARD LIGHTBOX -->
+  <div id="cardLightbox" class="lightbox-backdrop" style="display:none" onclick="closeCardLightbox()">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeCardLightbox()" aria-label="Close preview">✕</button>
+      <img id="lightboxImg" src="" alt="Player Card full view">
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
 
- <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-<script src="app.js"></script>
+  <nav id="bottomNav" class="mobile-nav" aria-label="Mobile navigation">
+    <button data-tab="live" onclick="showTab('live')"><span>◉</span>Live</button>
+    <button data-tab="status" onclick="showTab('status')"><span>▦</span>Status</button>
+    <button data-tab="players" onclick="showTab('players')"><span>♙</span>Players</button>
+    <button id="mobileManageBtn" data-tab="manage" onclick="showTab('manage')" style="display:none"><span>⚙</span>Teams</button>
+  </nav>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

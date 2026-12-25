@@ -1,254 +1,100 @@
-/* ===== BASE ===== */
-body {
-  background: #020617;
-  color: #fff;
-  font-family: Arial;
-  text-align: center;
+:root{--bg:#0b1220;--surface:#111c2e;--surface2:#162338;--line:rgba(148,163,184,.15);--text:#edf3fc;--muted:#91a1b8;--blue:#5b8cff;--cyan:#51d5e8;--green:#35d39a;--red:#fb7185;--amber:#f6b94a;--radius:20px;--shadow:0 18px 48px rgba(0,0,0,.22)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% -10%,rgba(42,91,164,.2),transparent 35%),var(--bg);color:var(--text);font-family:'DM Sans',Arial,sans-serif;text-align:left}button,input{font:inherit}button{cursor:pointer;border:0;transition:transform .18s ease,filter .18s ease,background .18s ease}button:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}input{width:100%;background:#0b1423;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px 14px;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(91,140,255,.13)}label{display:block;color:#b8c5d7;font-size:.82rem;font-weight:700;margin:16px 0 7px}.muted{color:var(--muted);margin:6px 0 0}.small{font-size:.82rem}.eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.16em;color:#7890b2}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#6b9aff,#4268df);font-family:'Space Grotesk',sans-serif;font-weight:700;color:white;box-shadow:0 8px 20px rgba(75,119,230,.3)}
+/* Login */.login-shell{min-height:100vh;display:grid;place-items:center;padding:30px 18px;position:relative;overflow:hidden}.login-shell:before,.login-shell:after{content:'';position:absolute;width:380px;height:380px;border-radius:50%;filter:blur(90px);opacity:.13;pointer-events:none}.login-shell:before{background:#477dff;top:-170px;left:-120px}.login-shell:after{background:#20c6c4;bottom:-200px;right:-100px}.login-brand{position:absolute;top:34px;left:42px;display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',sans-serif;letter-spacing:.05em}.login-brand b,.sidebar-brand b{color:#8fb0ff}.login-card{position:relative;width:min(100%,440px);padding:42px;background:rgba(17,28,46,.9);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);backdrop-filter:blur(18px)}.login-card h1{font:700 clamp(2.2rem,6vw,3rem)/1.08 'Space Grotesk',sans-serif;margin:12px 0}.login-card h1 span{color:#83a6ff}.login-card .muted{font-size:.92rem;margin-bottom:26px}.primary-btn,.secondary-btn,.success-btn,.danger-btn,.warning-btn{border-radius:12px;padding:13px 16px;font-weight:800;color:white}.primary-btn{background:linear-gradient(135deg,#628fff,#4269df);box-shadow:0 8px 20px rgba(72,111,223,.2)}.secondary-btn{background:#26364e;border:1px solid var(--line)}.success-btn,.bid{background:linear-gradient(135deg,#2ed39a,#159d75)}.danger-btn,.out{background:linear-gradient(135deg,#f56d82,#d94b63)}.warning-btn{background:linear-gradient(135deg,#e99d38,#c87524)}.login-btn{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding:15px 18px}.login-foot{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:.78rem;margin-top:24px}.secure-dot,.live-indicator i,.connection-pill i{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 12px rgba(53,211,154,.7)}.login-copyright{position:absolute;bottom:26px;color:#53647e;font-size:.68rem;letter-spacing:.18em}
+/* App frame */.app-shell{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:246px;padding:27px 18px;background:rgba(12,21,36,.94);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20}.sidebar-brand{display:flex;align-items:center;gap:11px;font:700 1rem 'Space Grotesk',sans-serif;letter-spacing:.04em}.sidebar-brand small{display:block;font:700 .58rem 'DM Sans',sans-serif;color:#657995;letter-spacing:.19em;margin-top:3px}.sidebar-label{font-size:.65rem;letter-spacing:.16em;color:#63758f;font-weight:800;margin:54px 12px 12px}.side-nav{display:grid;gap:7px}.side-nav button{background:transparent;color:#94a5bc;text-align:left;padding:13px 14px;border-radius:12px;font-weight:700}.side-nav button span{display:inline-block;width:28px;color:#7e9bd1;font-size:1rem}.side-nav button.active{color:white;background:linear-gradient(90deg,rgba(78,125,231,.22),rgba(78,125,231,.06));box-shadow:inset 3px 0 #6e99ff}.sidebar-bottom{margin-top:auto;display:grid;gap:16px}.connection-pill{font-size:.74rem;color:#9cabc0;background:#152237;padding:11px;border-radius:10px}.connection-pill i{margin-right:8px}.logout-btn{background:transparent;color:#8495ac;text-align:left;padding:10px 12px}.main-content{margin-left:246px;max-width:1500px;padding:30px clamp(22px,4vw,60px) 24px}.topbar{display:flex;align-items:center;justify-content:space-between;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:32px}.topbar h1{font:700 1.55rem 'Space Grotesk',sans-serif;margin:5px 0 0}.topbar-right{display:flex;align-items:center;gap:10px}.role-chip,.team-chip{border:1px solid var(--line);background:#142136;padding:9px 13px;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.08em;color:#a9bad2}.team-chip b{color:#8fb0ff;margin-left:6px}.mobile-logout{display:none;background:#19283e;color:#b8c8df;border-radius:10px;padding:10px}.page-section{display:none;animation:fadeIn .22s ease}.page-section.active{display:block}@keyframes fadeIn{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}.welcome-row,.section-heading,.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}.welcome-row{margin-bottom:20px}.welcome-row h2{font:700 1.55rem 'Space Grotesk',sans-serif;margin:5px 0}.live-indicator{color:#79e5ba;font-size:.7rem;font-weight:800;letter-spacing:.12em;background:rgba(53,211,154,.1);padding:8px 12px;border-radius:999px}.live-indicator i{margin-right:7px}
+/* Auction hero */.auction-hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#182d4c 0%,#15243b 55%,#172c3d 100%);border:1px solid rgba(135,169,230,.18);border-radius:var(--radius);padding:clamp(22px,4vw,38px);box-shadow:var(--shadow);margin-bottom:28px}.auction-hero:after{content:'EF';position:absolute;right:4%;top:8%;font:700 clamp(7rem,20vw,15rem)/1 'Space Grotesk';color:rgba(255,255,255,.025);pointer-events:none}.auction-hero-top{display:flex;justify-content:space-between;align-items:center}.auction-tag{font-size:.65rem;letter-spacing:.13em;color:#9fb7dc;border:1px solid rgba(159,183,220,.25);padding:7px 10px;border-radius:8px}.auction-hero h2{position:relative;font:700 clamp(1.8rem,5vw,3rem) 'Space Grotesk',sans-serif;margin:25px 0 18px;z-index:1}.price-label{font-size:.65rem;color:#a7bad6;font-weight:800;letter-spacing:.16em}.price-value{font:700 clamp(2.5rem,7vw,4.2rem) 'Space Grotesk',sans-serif;margin:4px 0;color:white}.price-value>span:first-child{font-size:.55em;color:#71dfc0;margin-right:5px}.last-bid-line{color:#a8b9d1;font-size:.88rem}.last-bid-line b{color:#fff;margin-left:7px}.bid-actions{display:flex;gap:12px;margin-top:24px;max-width:420px}.bid-actions button{flex:1;padding:15px;border-radius:12px;color:white;font-weight:800}.bid span{float:right}.resultBox{position:relative;z-index:2;margin-top:18px;padding:13px 15px;border:1px solid rgba(53,211,154,.4);background:rgba(53,211,154,.1);border-radius:12px;color:#aaf4d7;line-height:1.7}.resultBox.unsold{border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.1);color:#ffc0cb}
+/* Panels and cards */.panel{background:linear-gradient(145deg,rgba(20,33,53,.96),rgba(15,27,44,.96));border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:24px 0;box-shadow:0 10px 30px rgba(0,0,0,.12)}.panel-heading h3,.section-heading h3{font:700 1.12rem 'Space Grotesk',sans-serif;margin:5px 0 0}.admin-badge{font-size:.65rem;letter-spacing:.12em;color:#ffc77c;background:rgba(246,185,74,.12);padding:8px 11px;border-radius:8px}.admin-form-grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin:20px 0}.field label{margin-top:0}.control-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.control-grid button{min-height:46px}.admin-speaking{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}.announcement-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.announcement-actions button{background:#1e304a;border:1px solid var(--line);color:#c4d2e5;border-radius:9px;padding:10px 13px;font-size:.8rem;font-weight:700}.section-heading{margin:30px 0 14px}.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,#17263d,#121f32);border:1px solid var(--line);padding:16px;border-radius:14px;margin:0;color:#c4d2e5}.team-grid .card{display:flex;align-items:center;gap:10px;font-size:.82rem}.team-grid .card b{color:#fff}.light{display:inline-block;width:9px;height:9px;flex:0 0 9px;border-radius:50%;margin-right:0}.green{background:var(--green);box-shadow:0 0 12px rgba(53,211,154,.6)}.red{background:var(--red);box-shadow:0 0 12px rgba(251,113,133,.65)}.team-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.team-status-grid .card{padding:20px}.team-status-grid .card b{font:700 1.15rem 'Space Grotesk';color:#fff}.team-status-grid .card br{line-height:2}.myTeam{border-color:rgba(53,211,154,.65)!important;background:linear-gradient(145deg,rgba(13,65,58,.65),#14253a)!important;box-shadow:0 0 0 1px rgba(53,211,154,.08)}.myPlayer{border-color:rgba(53,211,154,.5)!important}.offline{opacity:.55;filter:grayscale(.5)}.statusText{font-size:.75rem;color:var(--muted)}.stats-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat-card{background:#142238;border:1px solid var(--line);border-radius:14px;padding:17px}.stat-card span,.stat-card small{display:block;color:#8295b1;font-size:.65rem;letter-spacing:.1em;font-weight:800}.stat-card b{display:block;font:700 1.35rem 'Space Grotesk';margin:7px 0;color:#eaf1fc}.stat-card small{font-size:.72rem;letter-spacing:0;font-weight:500}.sold-list{display:grid;gap:10px;margin-top:18px}.sold-list .card{display:flex;align-items:center;justify-content:space-between;gap:12px}.sold-list .card b{color:white}.empty-state{text-align:center;color:var(--muted);padding:35px 12px;background:#101c2e;border:1px dashed var(--line);border-radius:12px}.history-icon{font-size:1.3rem;color:#8daaff}.footer{text-align:center;color:#52647e;font-size:.72rem;letter-spacing:.08em;padding:40px 0 12px}.footer span{color:#8ba9e9}
+#announcePopup{position:fixed;right:26px;top:24px;z-index:100;background:#172c49;border:1px solid #4c8adf;padding:16px 20px;border-radius:14px;box-shadow:var(--shadow);display:none;max-width:min(360px,calc(100vw - 30px));line-height:1.5}#announcePopup b{color:#8eb6ff}.mobile-nav{display:none}
+@media(max-width:1050px){.sidebar{width:210px}.main-content{margin-left:210px;padding-inline:26px}.team-status-grid,.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.control-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.sidebar{display:none}.main-content{margin:0;padding:18px 16px 100px}.topbar{padding-bottom:17px;margin-bottom:24px}.topbar h1{font-size:1.25rem}.role-chip{font-size:.6rem;padding:8px 10px}.mobile-logout{display:block}.welcome-row{align-items:flex-start}.welcome-row h2{font-size:1.35rem}.auction-hero{padding:23px 20px}.auction-hero h2{margin-top:22px}.team-grid,.team-status-grid{grid-template-columns:1fr 1fr;gap:9px}.team-grid .card{padding:13px 10px;font-size:.73rem}.team-status-grid .card{padding:15px 12px;font-size:.82rem}.panel{padding:17px;margin:18px 0}.admin-form-grid{grid-template-columns:1fr;gap:0}.control-grid{grid-template-columns:1fr 1fr}.announcement-actions button{flex:1 1 42%}.stats-strip{gap:7px}.stat-card{padding:12px 10px}.stat-card b{font-size:1rem}.stat-card span{font-size:.56rem}.stat-card small{font-size:.62rem}.mobile-nav{position:fixed;display:flex;bottom:0;left:0;right:0;z-index:50;justify-content:space-around;gap:5px;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:rgba(11,18,32,.94);border-top:1px solid var(--line);backdrop-filter:blur(16px)}.mobile-nav button{flex:1;display:grid;gap:3px;place-items:center;background:transparent;color:#8192aa;padding:7px 4px;border-radius:10px;font-size:.68rem;font-weight:700}.mobile-nav button span{font-size:1.05rem}.mobile-nav button.active{color:#a9c2ff;background:rgba(91,140,255,.13)}.footer{padding-top:30px}.bid-actions{max-width:none}.login-brand{top:20px;left:20px}.login-card{padding:29px 23px}.login-copyright{bottom:14px}}
+@media(max-width:390px){.team-grid,.team-status-grid{grid-template-columns:1fr}.control-grid{grid-template-columns:1fr}.topbar-right{gap:6px}.team-chip{font-size:.6rem;padding:8px}.auction-tag{font-size:.55rem}.stats-strip{grid-template-columns:1fr 1fr}.stat-card:last-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Current Player Card and responsive auction card */
+.auction-player-layout{position:relative;z-index:1;display:grid;grid-template-columns:minmax(150px,clamp(170px,24%,270px)) minmax(0,1fr);align-items:center;gap:clamp(20px,3.5vw,42px)}
+.player-photo-frame{width:100%;aspect-ratio:4/5;max-height:340px;overflow:hidden;border-radius:18px;border:1px solid rgba(167,194,235,.24);background:linear-gradient(145deg,#203957,#101d30);display:grid;place-items:center;box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.player-photo-frame img{display:block;width:100%;height:100%;object-fit:contain;background:rgba(5,12,23,.25)}
+.photo-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#8198b9;font-size:.7rem;letter-spacing:.2em;font-weight:800;text-align:center}
+.photo-placeholder b{font:700 clamp(1.4rem,3vw,2.1rem) 'Space Grotesk',sans-serif;color:#dce8fa;letter-spacing:.08em}
+.auction-player-details{min-width:0}
+.auction-player-details h2{overflow-wrap:anywhere;margin:17px 0 18px}
+.photo-upload-row{display:grid;grid-template-columns:minmax(0,1fr) 92px auto;align-items:end;gap:14px;padding:16px;margin:18px 0 20px;background:rgba(9,19,33,.55);border:1px solid var(--line);border-radius:14px}
+.photo-upload-field{min-width:0}.photo-upload-field input[type=file]{padding:9px;font-size:.8rem}.photo-upload-field small{display:block;color:var(--muted);font-size:.72rem;margin-top:7px;line-height:1.4}
+.photo-upload-preview{width:92px;height:92px;border:1px dashed rgba(143,176,255,.35);border-radius:12px;overflow:hidden;display:grid;place-items:center;background:#0c1728;color:#7186a4;text-align:center;font-size:.55rem;font-weight:800;letter-spacing:.08em;padding:5px}
+.photo-upload-preview img{width:100%;height:100%;object-fit:cover}
+.upload-photo-btn{min-height:44px;white-space:nowrap}
+.sold-player-card{display:flex;align-items:center;justify-content:flex-start!important;gap:14px;padding:12px!important}
+.sold-player-photo{width:66px;height:78px;flex:0 0 66px;object-fit:cover;border-radius:10px;background:#0c1728;border:1px solid var(--line)}
+.sold-player-details{display:grid;gap:6px;min-width:0}.sold-player-details b{overflow-wrap:anywhere}.sold-player-details span{color:var(--muted);font-size:.82rem}
+@media(max-width:900px){.auction-player-layout{grid-template-columns:minmax(130px,34%) minmax(0,1fr);gap:22px}.player-photo-frame{max-height:300px}.photo-upload-row{grid-template-columns:minmax(0,1fr) 82px}.upload-photo-btn{grid-column:1/-1;width:100%}}
+@media(max-width:700px){.auction-player-layout{grid-template-columns:minmax(105px,34%) minmax(0,1fr);gap:16px}.player-photo-frame{aspect-ratio:3/4;max-height:240px;border-radius:14px}.auction-player-details h2{font-size:clamp(1.35rem,5.5vw,2rem);margin:14px 0}.auction-player-details .price-value{font-size:clamp(2rem,8vw,3.1rem)}.auction-player-details .last-bid-line{font-size:.76rem;overflow-wrap:anywhere}.photo-upload-row{grid-template-columns:minmax(0,1fr) 76px;gap:10px;padding:12px}.photo-upload-preview{width:76px;height:76px}.photo-upload-field input[type=file]{font-size:.72rem;padding:8px}.sold-player-photo{width:56px;height:68px;flex-basis:56px}}
+@media(max-width:390px){.auction-player-layout{grid-template-columns:92px minmax(0,1fr);gap:12px}.player-photo-frame{max-height:150px}.auction-player-details h2{font-size:1.2rem}.auction-player-details .price-value{font-size:1.9rem}.auction-player-details .auction-tag{display:inline-block}.photo-upload-row{grid-template-columns:1fr}.photo-upload-preview{width:100%;height:100px}.upload-photo-btn{grid-column:auto}}
+
+/* Enhanced Player Card Upload & Preview */
+.player-photo-frame.has-card{cursor:zoom-in;border-color:rgba(135,169,230,.45)}
+.player-photo-frame.has-card:hover{border-color:rgba(91,140,255,.75);box-shadow:0 16px 38px rgba(0,0,0,.35)}
+.photo-placeholder span{max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-url-row{margin-top:8px}
+.card-url-row input{padding:9px 11px;font-size:.78rem}
+.photo-upload-actions{display:grid;gap:8px}
+.ghost-btn{border-radius:12px;padding:10px 14px;font-weight:700;font-size:.78rem;background:transparent;color:#9eb0c8;border:1px solid var(--line)}
+.ghost-btn:hover:not(:disabled){color:#fff;border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.08)}
+.sold-player-photo{width:66px;height:78px;flex:0 0 66px;object-fit:contain;border-radius:10px;background:#0c1728;border:1px solid var(--line);cursor:zoom-in}
+.sold-player-photo:hover{border-color:rgba(91,140,255,.65)}
+.sold-player-placeholder{width:66px;height:78px;flex:0 0 66px;border-radius:10px;background:#0c1728;border:1px dashed var(--line);display:grid;place-items:center;font-size:.62rem;font-weight:800;letter-spacing:.08em;color:#627896;text-align:center;padding:4px}
+
+/* Admin Team Management */
+.team-management-panel{margin-top:20px}
+.team-add-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 16px}
+.input-with-action{display:flex;gap:8px;align-items:stretch}
+.input-with-action input{flex:1;min-width:0}
+.inline-btn{padding:0 12px;font-size:.76rem;white-space:nowrap;border-radius:12px}
+.admin-team-list{display:grid;gap:10px;margin-top:18px}
+.admin-team-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;background:#0d192a;border:1px solid var(--line);border-radius:14px;transition:border-color .18s ease}
+.admin-team-row:hover{border-color:rgba(148,163,184,.3)}
+.admin-team-row.is-archived{opacity:.68;background:#0b1422}
+.admin-team-info{display:grid;gap:6px;min-width:0;flex:1}
+.admin-team-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.admin-team-title-row b{font:700 1.05rem 'Space Grotesk',sans-serif;color:#f4f7ff}
+.status-pill{font-size:.62rem;font-weight:800;letter-spacing:.1em;padding:4px 8px;border-radius:999px;text-transform:uppercase}
+.status-pill.active{color:#6ee7b7;background:rgba(53,211,154,.14);border:1px solid rgba(53,211,154,.3)}
+.status-pill.archived{color:#fcd34d;background:rgba(246,185,74,.14);border:1px solid rgba(246,185,74,.3)}
+.admin-team-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--muted);font-size:.8rem}
+.pass-chip{display:inline-flex;align-items:center;gap:6px;background:#142338;border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-family:monospace;font-size:.78rem;color:#c7d7ee}
+.pass-toggle-btn{background:transparent;color:#8fb0ff;padding:0 2px;font-size:.7rem;font-weight:700;font-family:'DM Sans',sans-serif}
+.admin-team-actions{display:flex;flex-wrap:wrap;gap:7px;flex-shrink:0}
+.admin-team-actions button{padding:8px 12px;font-size:.76rem;border-radius:10px}
+.admin-pass-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:16px}
+.security-note{display:block;margin-top:14px;color:var(--muted);font-size:.74rem;line-height:1.5;max-width:900px}
+
+/* Edit Team Modal */
+.modal-backdrop{position:fixed;inset:0;z-index:200;background:rgba(5,10,20,.76);backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px}
+.modal-card{width:min(100%,540px);background:linear-gradient(155deg,#15253d,#0f1c2f);border:1px solid rgba(148,163,184,.24);border-radius:22px;padding:24px;box-shadow:0 24px 64px rgba(0,0,0,.48);animation:fadeIn .18s ease}
+.modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.modal-header h3{font:700 1.25rem 'Space Grotesk',sans-serif;margin:4px 0 0}
+.modal-close{background:#1d2e47;color:#c0d0e6;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:.9rem}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 22px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px}
+
+/* Player Card Lightbox */
+.lightbox-backdrop{position:fixed;inset:0;z-index:250;background:rgba(4,9,18,.88);backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px}
+.lightbox-inner{position:relative;max-width:min(92vw,520px);max-height:90vh;display:grid;gap:12px;justify-items:center}
+.lightbox-inner img{max-width:100%;max-height:78vh;border-radius:18px;border:1px solid rgba(167,194,235,.3);box-shadow:0 24px 64px rgba(0,0,0,.6);object-fit:contain;background:#0a1322}
+.lightbox-close{position:absolute;top:-12px;right:-12px;width:36px;height:36px;border-radius:50%;background:#1c2e48;color:#fff;border:1px solid rgba(167,194,235,.35);display:grid;place-items:center;font-size:.95rem}
+.lightbox-caption{color:#dce8fa;font:700 1rem 'Space Grotesk',sans-serif;text-align:center}
+
+@media(max-width:1050px){
+  .team-add-grid{grid-template-columns:1fr 1fr}
 }
-
-input, button {
-  padding: 10px;
-  margin: 5px;
-  border: none;
-  border-radius: 6px;
+@media(max-width:900px){
+  .photo-upload-actions{grid-column:1/-1;grid-template-columns:1fr 1fr}
 }
-
-button {
-  color: #fff;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-/* ===== BUTTON TYPES ===== */
-.adminBtn {
-  background: #2563eb;
-}
-
-.bid {
-  background: #16a34a;
-}
-
-.out {
-  background: #dc2626;
-}
-
-/* ===== CARD ===== */
-.card {
-  border: 1px solid #334155;
-  padding: 10px;
-  margin: 8px;
-  border-radius: 8px;
-}
-
-/* ===== TYPOGRAPHY ===== */
-.title {
-  font-size: 1.8rem;
-  font-weight: bold;
-}
-
-.teamTitle {
-  font-size: 1.2rem;
-  color: #22d3ee;
-}
-
-/* ===== RESULT BOX ===== */
-.resultBox {
-  border: 2px solid #22c55e;
-  padding: 12px;
-  margin: 12px;
-  border-radius: 8px;
-}
-
-.unsold {
-  border-color: #ef4444;
-  color: #ef4444;
-}
-
-/* ===== TEAM LIGHT INDICATOR ===== */
-.light {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  margin-right: 8px;
-}
-
-.green {
-  background: #22c55e;
-}
-
-.red {
-  background: #ef4444;
-}
-
-/* ===== LIVE STATUS SIDEBAR ===== */
-#teamLights {
-  position: fixed;
-  left: 10px;
-  top: 80px;
-  width: 220px;
-  background: #020617;
-  border: 2px solid #334155;
-  border-radius: 10px;
-  padding: 10px;
-  max-height: 70vh;
-  overflow-y: auto;
-  z-index: 999;
-}
-
-/* ===== ANNOUNCEMENT POPUP ===== */
-#announcePopup {
-  position: fixed;
-  left: 10px;
-  top: 40%;
-  background: #0f172a;
-  border: 2px solid #38bdf8;
-  padding: 15px;
-  border-radius: 8px;
-  display: none;
-  max-width: 260px;
-  text-align: left;
-  z-index: 999;
-}
-
-/* ===== OWNER BOTTOM NAV ===== */
-/* BUG FIX: was display:flex in CSS + display:none AND display:flex both in HTML inline
-   style, causing nav to always show. Now controlled entirely by JS. */
-#bottomNav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: linear-gradient(180deg, #020617, #020617e6);
-  border-top: 2px solid #334155;
-  display: none; /* hidden by default; JS sets to flex for owners */
-  justify-content: space-around;
-  padding: 10px 8px;
-  z-index: 1000;
-  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.6);
-}
-
-#bottomNav button {
-  flex: 1;
-  margin: 0 6px;
-  padding: 12px 0;
-  background: #1e293b;
-  color: #cbd5f5;
-  border-radius: 12px;
-  font-weight: bold;
-  letter-spacing: 0.5px;
-  transition: all 0.25s ease;
-}
-
-#bottomNav button:hover {
-  background: #2563eb;
-  color: #fff;
-  transform: translateY(-2px);
-}
-
-#bottomNav button.active {
-  background: linear-gradient(135deg, #22c55e, #16a34a);
-  color: #020617;
-  box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
-}
-
-/* ===== ADMIN PANEL BUTTONS ===== */
-#adminPanel .adminBtn {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
-  color: #fff;
-  font-weight: bold;
-  letter-spacing: 0.4px;
-  border-radius: 12px;
-  padding: 12px 16px;
-  margin: 6px 0;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
-}
-
-#adminPanel .adminBtn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.6);
-}
-
-/* SOLD button – green */
-#adminPanel .adminBtn:nth-of-type(3) {
-  background: linear-gradient(135deg, #22c55e, #16a34a);
-  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
-}
-
-/* UNSOLD button – red */
-#adminPanel .adminBtn:nth-of-type(4) {
-  background: linear-gradient(135deg, #ef4444, #dc2626);
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
-}
-
-/* RESET button – warning */
-#adminPanel .adminBtn:nth-of-type(5) {
-  background: linear-gradient(135deg, #f97316, #ea580c);
-  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
-}
-
-/* ===== OWNER TEAM HIGHLIGHT ===== */
-/* BUG FIX: .myPlayer was accidentally nested inside .myTeam braces — broken CSS.
-   They are now two separate, correctly scoped rules. */
-.myTeam {
-  border: 2px solid #22c55e !important;
-  box-shadow: 0 0 15px rgba(34, 197, 94, 0.6);
-  background: linear-gradient(135deg, #022c22, #020617);
-}
-
-.myTeam .light {
-  box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
-}
-
-.myPlayer {
-  border: 2px solid #22c55e !important;
-  box-shadow: 0 0 15px rgba(34, 197, 94, 0.6);
-  background: linear-gradient(135deg, #022c22, #020617);
-}
-
-/* ===== OFFLINE OWNER ===== */
-.offline {
-  opacity: 0.4;
-  filter: grayscale(1);
-}
-
-.statusText {
-  font-size: 12px;
-  margin-left: 6px;
-}
-
-/* ===== MOBILE RESPONSIVE ===== */
-@media (max-width: 600px) {
-  #teamLights {
-    position: static;
-    width: 100%;
-    margin-top: 10px;
-  }
-
-  body {
-    font-size: 14px;
-    padding-bottom: 90px;
-  }
-
-  .title {
-    font-size: 1.4rem;
-  }
-
-  input, button {
-    width: 100%;
-    font-size: 16px;
-  }
-
-  button {
-    margin: 6px 0;
-  }
-
-  .card {
-    font-size: 14px;
-  }
+@media(max-width:700px){
+  .team-add-grid{grid-template-columns:1fr}
+  .admin-team-row{align-items:flex-start;flex-direction:column}
+  .admin-team-actions{width:100%}
+  .admin-team-actions button{flex:1}
+  .admin-pass-row{grid-template-columns:1fr}
+  .modal-grid{grid-template-columns:1fr}
+  .sold-player-photo,.sold-player-placeholder{width:56px;height:68px;flex-basis:56px}
 }
